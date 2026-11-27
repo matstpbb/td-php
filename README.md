@@ -19,9 +19,9 @@ Chaque utilisateur dispose de son compte et gère ses propres listes de tâches 
 
 La base comporte 3 tables liées par des clés étrangères (`ON DELETE CASCADE`) :
 
-1. **`utilisateurs`** : `id` (PK), `identifiant` (UNIQUE), `mot_de_passe`, `date_creation`.
-2. **`listes`** : `id` (PK), `utilisateur_id` (FK → `utilisateurs.id`), `nom`, `date_creation`.
-3. **`taches`** : `id` (PK), `liste_id` (FK → `listes.id`), `titre`, `description`, `echeance`, `priorite` (`basse`, `normale`, `haute`), `statut` (`a_faire`, `en_cours`, `termine`), `date_creation`.
+1. **`utilisateur`** : `id` (PK), `identifiant` (UNIQUE), `mdp_hash`, `date_inscription`.
+2. **`liste`** : `id` (PK), `nom`, `utilisateur_id` (FK → `utilisateur.id`), `date_creation`.
+3. **`tache`** : `id` (PK), `liste_id` (FK → `liste.id`), `titre`, `description`, `priorite` (`basse`, `normale`, `haute`), `statut` (`a_faire`, `en_cours`, `termine`), `echeance`, `date_creation`.
 
 ## Installation en local (WampServer)
 

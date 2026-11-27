@@ -1,12 +1,10 @@
 <?php
 declare(strict_types=1);
 
-//vérifie si la page qui inclut l'en-tête a défini une variable
 $titreComplet = isset($titrePage) && $titrePage !== ''
     ? $titrePage . ' - ToDo List'
     : 'ToDo List';
 
-//récupère les éventuels messages stockés en session
 $messagesFlash = recupererMessages();
 ?>
 <!DOCTYPE html>
@@ -20,7 +18,6 @@ $messagesFlash = recupererMessages();
 <body>
     <header class="entete-site">
         <div class="conteneur entete-contenu">
-            <a href="index.php" class="marque">ToDo List</a>
             <nav class="menu-principal" aria-label="Navigation principale">
                 <ul>
                     <li><a href="index.php">Accueil</a></li>
@@ -28,6 +25,14 @@ $messagesFlash = recupererMessages();
                         <li class="utilisateur-connecte">
                             Connecté en tant que <strong><?= e((string) ($_SESSION['utilisateur_identifiant'] ?? '')) ?></strong>
                         </li>
+                        <li>
+                            <form action="deconnexion.php" method="post" class="form-deconnexion">
+                                <button type="submit" class="lien-deconnexion">Déconnexion</button>
+                            </form>
+                        </li>
+                    <?php else : ?>
+                        <li><a href="connexion.php">Connexion</a></li>
+                        <li><a href="inscription.php">Inscription</a></li>
                     <?php endif; ?>
                 </ul>
             </nav>
