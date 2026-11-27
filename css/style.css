@@ -314,6 +314,135 @@ body {
     color: var(--couleur-texte-attenue);
 }
 
+/* Formulaires et actions Étape 4 */
+.champ textarea,
+.champ select {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+}
+
+.entete-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.entete-section h1 {
+    margin-bottom: 0;
+}
+
+.formulaire-inline {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.formulaire-inline input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+.actions-liste,
+.tache-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+}
+
+.entete-section .actions-liste {
+    margin-top: 0;
+}
+
+.form-inline-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.form-inline-action select {
+    padding: 0.35rem 0.55rem;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.85rem;
+    background-color: #ffffff;
+}
+
+.bouton-secondaire,
+.contenu-principal a.bouton-secondaire {
+    display: inline-block;
+    padding: 0.38rem 0.75rem;
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton-secondaire:hover,
+.contenu-principal a.bouton-secondaire:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+.bouton-danger {
+    padding: 0.38rem 0.75rem;
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.bouton-danger:hover {
+    background-color: #fee2e2;
+}
+
+.bloc-ajout-tache {
+    margin: 1rem 0 1.5rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    background-color: #f9fafb;
+}
+
+.bloc-ajout-tache h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+}
+
+.champs-ligne {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.champs-ligne .champ {
+    flex: 1;
+    min-width: 160px;
+}
+
 /* Contenu principal */
 .contenu-principal {
     margin-top: 1.75rem;

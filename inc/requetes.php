@@ -86,6 +86,56 @@ function trouverListeUtilisateur(PDO $pdo, int $listeId, int $utilisateurId): ?a
 }
 
 /**
+ * Crée une nouvelle liste pour un utilisateur et retourne son identifiant.
+ */
+function ajouterListe(PDO $pdo, string $nom, int $utilisateurId): int
+{
+    $sql = 'INSERT INTO liste (nom, utilisateur_id)
+            VALUES (:nom, :utilisateur_id)';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'nom'            => $nom,
+        'utilisateur_id' => $utilisateurId,
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
+
+/**
+ * Renomme une liste appartenant à l'utilisateur connecté.
+ */
+function renommerListe(PDO $pdo, int $listeId, int $utilisateurId, string $nom): bool
+{
+    $sql = 'UPDATE liste
+            SET nom = :nom
+            WHERE id = :id AND utilisateur_id = :utilisateur_id';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'nom'            => $nom,
+        'id'             => $listeId,
+        'utilisateur_id' => $utilisateurId,
+    ]);
+
+    return $requete->rowCount() > 0;
+}
+
+/**
+ * Supprime une liste appartenant à l'utilisateur (les tâches liées sont supprimées en cascade).
+ */
+function supprimerListe(PDO $pdo, int $listeId, int $utilisateurId): bool
+{
+    $sql = 'DELETE FROM liste
+            WHERE id = :id AND utilisateur_id = :utilisateur_id';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'id'             => $listeId,
+        'utilisateur_id' => $utilisateurId,
+    ]);
+
+    return $requete->rowCount() > 0;
+}
+
+/**
  * Retourne toutes les tâches d'une liste donnée.
  *
  * @return array<int, array<string, mixed>>
@@ -100,4 +150,89 @@ function listerTachesParListe(PDO $pdo, int $listeId): array
     $requete->execute(['liste_id' => $listeId]);
 
     return $requete->fetchAll();
+}
+
+/**
+ * Recherche une tâche par son identifiant en vérifiant qu'elle appartient
+ * à une liste de l'utilisateur connecté (jointure tache / liste).
+ *
+ * @return array<string, mixed>|null
+ */
+function trouverTacheUtilisateur(PDO $pdo, int $tacheId, int $utilisateurId): ?array
+{
+    $sql = 'SELECT t.id, t.liste_id, t.titre, t.description, t.priorite, t.statut, t.echeance, t.date_creation
+            FROM tache t
+            INNER JOIN liste l ON l.id = t.liste_id
+            WHERE t.id = :id AND l.utilisateur_id = :utilisateur_id';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'id'             => $tacheId,
+        'utilisateur_id' => $utilisateurId,
+    ]);
+
+    $tache = $requete->fetch();
+
+    return $tache !== false ? $tache : null;
+}
+
+/**
+ * Ajoute une nouvelle tâche dans une liste (statut 'a_faire' par défaut).
+ */
+function ajouterTache(
+    PDO $pdo,
+    int $listeId,
+    string $titre,
+    ?string $description,
+    string $priorite,
+    ?string $echeance
+): int {
+    $sql = 'INSERT INTO tache (liste_id, titre, description, priorite, statut, echeance)
+            VALUES (:liste_id, :titre, :description, :priorite, \'a_faire\', :echeance)';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'liste_id'    => $listeId,
+        'titre'       => $titre,
+        'description' => $description,
+        'priorite'    => $priorite,
+        'echeance'    => $echeance,
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
+
+/**
+ * Change le statut d'une tâche en vérifiant son appartenance via la liste.
+ */
+function changerStatutTache(PDO $pdo, int $tacheId, int $utilisateurId, string $statut): bool
+{
+    $sql = 'UPDATE tache t
+            INNER JOIN liste l ON l.id = t.liste_id
+            SET t.statut = :statut
+            WHERE t.id = :id AND l.utilisateur_id = :utilisateur_id';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'statut'         => $statut,
+        'id'             => $tacheId,
+        'utilisateur_id' => $utilisateurId,
+    ]);
+
+    return $requete->rowCount() > 0;
+}
+
+/**
+ * Supprime une tâche en vérifiant son appartenance via la liste.
+ */
+function supprimerTache(PDO $pdo, int $tacheId, int $utilisateurId): bool
+{
+    $sql = 'DELETE t
+            FROM tache t
+            INNER JOIN liste l ON l.id = t.liste_id
+            WHERE t.id = :id AND l.utilisateur_id = :utilisateur_id';
+    $requete = $pdo->prepare($sql);
+    $requete->execute([
+        'id'             => $tacheId,
+        'utilisateur_id' => $utilisateurId,
+    ]);
+
+    return $requete->rowCount() > 0;
 }
