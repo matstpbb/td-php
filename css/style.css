@@ -183,6 +183,137 @@ body {
     color: var(--couleur-texte-attenue);
 }
 
+/* Mes listes */
+.grille-listes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.carte-liste {
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    padding: 1rem 1.15rem;
+    background-color: #fafafa;
+}
+
+.carte-liste h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+}
+
+.meta-liste {
+    margin: 0 0 0.6rem;
+    font-size: 0.9rem;
+    color: var(--couleur-texte-attenue);
+}
+
+.barre-progression {
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barre-progression-remplissage {
+    height: 100%;
+    background-color: var(--couleur-lien);
+}
+
+/* Détail d'une liste et tâches */
+.fil-ariane {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+}
+
+.liste-taches {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.element-tache {
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    background-color: #fafafa;
+}
+
+.tache-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.tache-titre {
+    font-size: 1rem;
+    color: #111827;
+}
+
+.tache-badges {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.badge-priorite-haute {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-priorite-normale {
+    background-color: #e0f2fe;
+    color: #075985;
+}
+
+.badge-priorite-basse {
+    background-color: #f3f4f6;
+    color: #4b5563;
+}
+
+.badge-statut-a_faire {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-statut-en_cours {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-statut-termine {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.tache-description {
+    margin: 0.5rem 0 0;
+    font-size: 0.92rem;
+    color: #374151;
+}
+
+.tache-echeance {
+    margin: 0.45rem 0 0;
+    font-size: 0.85rem;
+    color: var(--couleur-texte-attenue);
+}
+
 /* Contenu principal */
 .contenu-principal {
     margin-top: 1.75rem;

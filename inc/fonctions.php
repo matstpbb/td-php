@@ -66,16 +66,41 @@ function recupererMessages(): array
 }
 
 /**
+ * Retourne les statuts autorisés et leurs libellés (source unique).
+ *
+ * @return array<string, string>
+ */
+function statutsAutorises(): array
+{
+    return [
+        'a_faire'  => 'À faire',
+        'en_cours' => 'En cours',
+        'termine'  => 'Terminée',
+    ];
+}
+
+/**
+ * Retourne les priorités autorisées et leurs libellés (source unique).
+ *
+ * @return array<string, string>
+ */
+function prioritesAutorisees(): array
+{
+    return [
+        'basse'   => 'Basse',
+        'normale' => 'Normale',
+        'haute'   => 'Haute',
+    ];
+}
+
+/**
  * Retourne le libellé lisible d'un statut de tâche.
  */
 function libelleStatut(string $statut): string
 {
-    return match ($statut) {
-        'a_faire'  => 'À faire',
-        'en_cours' => 'En cours',
-        'termine'  => 'Terminée',
-        default    => 'Inconnu',
-    };
+    $statuts = statutsAutorises();
+
+    return $statuts[$statut] ?? 'Inconnu';
 }
 
 /**
@@ -83,10 +108,7 @@ function libelleStatut(string $statut): string
  */
 function libellePriorite(string $priorite): string
 {
-    return match ($priorite) {
-        'basse'   => 'Basse',
-        'normale' => 'Normale',
-        'haute'   => 'Haute',
-        default   => 'Inconnue',
-    };
+    $priorites = prioritesAutorisees();
+
+    return $priorites[$priorite] ?? 'Inconnue';
 }

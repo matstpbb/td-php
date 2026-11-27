@@ -12,7 +12,7 @@ require_once __DIR__ . '/inc/entete.php';
     <h1>ToDo List</h1>
     <?php if (estConnecte()) : ?>
         <p>Bienvenue, <strong><?= e((string) ($_SESSION['utilisateur_identifiant'] ?? '')) ?></strong>.</p>
-        <p>Vous êtes connecté à votre espace personnel.</p>
+        <p><a href="listes.php">Accéder à mes listes</a>.</p>
     <?php else : ?>
         <p>Organisez vos tâches en listes, suivez leur avancement et ne ratez plus une échéance.</p>
         <p><a href="inscription.php">Créer un compte</a> ou <a href="connexion.php">se connecter</a>.</p>

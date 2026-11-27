@@ -22,6 +22,7 @@ $messagesFlash = recupererMessages();
                 <ul>
                     <li><a href="index.php">Accueil</a></li>
                     <?php if (estConnecte()) : ?>
+                        <li><a href="listes.php">Mes listes</a></li>
                         <li class="utilisateur-connecte">
                             Connecté en tant que <strong><?= e((string) ($_SESSION['utilisateur_identifiant'] ?? '')) ?></strong>
                         </li>

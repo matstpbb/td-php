@@ -71,7 +71,6 @@ require_once __DIR__ . '/inc/entete.php';
                 type="password"
                 id="mot_de_passe"
                 name="mot_de_passe"
-                minlength="8"
                 required
             >
         </div>
