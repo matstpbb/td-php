@@ -1,0 +1,177 @@
+/* ==========================================================================
+   ToDo List - Feuille de style principale
+   ========================================================================== */
+
+:root {
+    --couleur-fond: #f4f5f7;
+    --couleur-surface: #ffffff;
+    --couleur-entete: #2f3e4e;
+    --couleur-texte: #1f2937;
+    --couleur-texte-attenue: #6b7280;
+    --couleur-bordure: #e5e7eb;
+    --couleur-lien: #2563eb;
+    --couleur-lien-survol: #1d4ed8;
+    --couleur-succes-fond: #ecfdf5;
+    --couleur-succes-texte: #065f46;
+    --couleur-erreur-fond: #fef2f2;
+    --couleur-erreur-texte: #991b1b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+}
+
+.conteneur {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* En-tête et menu */
+.entete-site {
+    background-color: var(--couleur-entete);
+}
+
+.entete-site .conteneur {
+    max-width: none;
+    padding: 0 1.25rem;
+}
+
+.entete-contenu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.marque {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu-principal {
+    flex: 1;
+}
+
+.menu-principal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.menu-principal a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.menu-principal a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.utilisateur-connecte {
+    margin-left: auto;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+/* Contenu principal */
+.contenu-principal {
+    margin-top: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.contenu-principal a {
+    color: var(--couleur-lien);
+    text-decoration: underline;
+}
+
+.contenu-principal a:hover {
+    color: var(--couleur-lien-survol);
+}
+
+.accueil,
+.carte {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.accueil h1,
+.carte h1 {
+    margin: 0 0 1rem;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.accueil p {
+    margin: 0 0 0.85rem;
+    color: #374151;
+    font-size: 0.98rem;
+}
+
+.accueil p:last-child {
+    margin-bottom: 0;
+}
+
+/* Messages flash */
+.zone-messages {
+    margin-bottom: 1.25rem;
+}
+
+.message {
+    margin: 0 0 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.message-succes {
+    background-color: var(--couleur-succes-fond);
+    color: var(--couleur-succes-texte);
+    border-color: #a7f3d0;
+}
+
+.message-erreur {
+    background-color: var(--couleur-erreur-fond);
+    color: var(--couleur-erreur-texte);
+    border-color: #fecaca;
+}
+
+/* Pied de page */
+.pied-site {
+    color: var(--couleur-texte-attenue);
+    font-size: 0.85rem;
+    padding: 0.75rem 0 2rem;
+    text-align: center;
+}
+
+.pied-site p {
+    margin: 0;
+}
