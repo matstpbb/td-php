@@ -470,6 +470,49 @@ body {
     gap: 0.5rem;
 }
 
+/* Tableau de bord Étape 6 */
+.grille-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem;
+    margin: 1.25rem 0 1.75rem;
+}
+
+.carte-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    background-color: #f9fafb;
+    text-align: center;
+}
+
+.stat-valeur {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+}
+
+.stat-libelle {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--couleur-texte-attenue);
+}
+
+.sous-titre-dashboard {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    color: #111827;
+}
+
+.contenu-principal a.bouton {
+    color: #ffffff;
+    text-decoration: none;
+}
+
 /* Contenu principal */
 .contenu-principal {
     margin-top: 1.75rem;

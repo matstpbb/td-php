@@ -236,3 +236,70 @@ function supprimerTache(PDO $pdo, int $tacheId, int $utilisateurId): bool
 
     return $requete->rowCount() > 0;
 }
+
+/**
+ * Compte le nombre total de listes appartenant à l'utilisateur connecté.
+ */
+function compterListesUtilisateur(PDO $pdo, int $utilisateurId): int
+{
+    $sql = 'SELECT COUNT(*)
+            FROM liste
+            WHERE utilisateur_id = :utilisateur_id';
+    $requete = $pdo->prepare($sql);
+    $requete->execute(['utilisateur_id' => $utilisateurId]);
+
+    return (int) $requete->fetchColumn();
+}
+
+/**
+ * Compte les tâches de l'utilisateur regroupées par statut.
+ *
+ * @return array<string, int>
+ */
+function compterTachesParStatut(PDO $pdo, int $utilisateurId): array
+{
+    $sql = 'SELECT t.statut, COUNT(*) AS total
+            FROM tache t
+            INNER JOIN liste l ON l.id = t.liste_id
+            WHERE l.utilisateur_id = :utilisateur_id
+            GROUP BY t.statut';
+    $requete = $pdo->prepare($sql);
+    $requete->execute(['utilisateur_id' => $utilisateurId]);
+
+    $totaux = [];
+    foreach (array_keys(statutsAutorises()) as $statut) {
+        $totaux[$statut] = 0;
+    }
+
+    foreach ($requete->fetchAll() as $ligne) {
+        $statut = (string) $ligne['statut'];
+        if (isset($totaux[$statut])) {
+            $totaux[$statut] = (int) $ligne['total'];
+        }
+    }
+
+    return $totaux;
+}
+
+/**
+ * Retourne les prochaines tâches non terminées avec une échéance, classées par échéance croissante.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function listerProchainesTaches(PDO $pdo, int $utilisateurId, int $limite = 5): array
+{
+    $sql = 'SELECT t.id, t.liste_id, t.titre, t.priorite, t.statut, t.echeance, l.nom AS nom_liste
+            FROM tache t
+            INNER JOIN liste l ON l.id = t.liste_id
+            WHERE l.utilisateur_id = :utilisateur_id
+              AND t.statut != \'termine\'
+              AND t.echeance IS NOT NULL
+            ORDER BY t.echeance ASC, t.id ASC
+            LIMIT :limite';
+    $requete = $pdo->prepare($sql);
+    $requete->bindValue('utilisateur_id', $utilisateurId, PDO::PARAM_INT);
+    $requete->bindValue('limite', $limite, PDO::PARAM_INT);
+    $requete->execute();
+
+    return $requete->fetchAll();
+}
