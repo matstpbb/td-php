@@ -112,3 +112,85 @@ function libellePriorite(string $priorite): string
 
     return $priorites[$priorite] ?? 'Inconnue';
 }
+
+/**
+ * Retourne les critères de tri autorisés et leurs libellés (source unique).
+ *
+ * @return array<string, string>
+ */
+function trisAutorises(): array
+{
+    return [
+        'date_creation' => 'Date de création',
+        'echeance'      => 'Échéance',
+        'titre'         => 'Titre',
+    ];
+}
+
+/**
+ * Filtre et trie un tableau de tâches en PHP selon les choix de l'utilisateur.
+ *
+ * @param array<int, array<string, mixed>> $taches
+ * @return array<int, array<string, mixed>>
+ */
+function filtrerEtTrierTaches(
+    array $taches,
+    string $statut,
+    string $priorite,
+    string $recherche,
+    string $tri
+): array {
+    $statutValide = isset(statutsAutorises()[$statut]) ? $statut : '';
+    $prioriteValide = isset(prioritesAutorisees()[$priorite]) ? $priorite : '';
+    $motCle = mb_strtolower(trim($recherche), 'UTF-8');
+    $triValide = isset(trisAutorises()[$tri]) ? $tri : 'date_creation';
+
+    $tachesFiltrees = array_values(array_filter(
+        $taches,
+        static function (array $tache) use ($statutValide, $prioriteValide, $motCle): bool {
+            if ($statutValide !== '' && $tache['statut'] !== $statutValide) {
+                return false;
+            }
+
+            if ($prioriteValide !== '' && $tache['priorite'] !== $prioriteValide) {
+                return false;
+            }
+
+            if ($motCle !== '') {
+                $titreMinuscule = mb_strtolower((string) $tache['titre'], 'UTF-8');
+                if (!str_contains($titreMinuscule, $motCle)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    ));
+
+    usort(
+        $tachesFiltrees,
+        static function (array $a, array $b) use ($triValide): int {
+            return match ($triValide) {
+                'titre' => strcasecmp((string) $a['titre'], (string) $b['titre']),
+                'echeance' => (static function () use ($a, $b): int {
+                    $echA = (string) ($a['echeance'] ?? '');
+                    $echB = (string) ($b['echeance'] ?? '');
+                    if ($echA === '' && $echB === '') {
+                        return 0;
+                    }
+                    if ($echA === '') {
+                        return 1;
+                    }
+                    if ($echB === '') {
+                        return -1;
+                    }
+                    return $echA <=> $echB;
+                })(),
+                default => strcmp((string) $b['date_creation'], (string) $a['date_creation'])
+                    ?: ((int) $b['id'] <=> (int) $a['id']),
+            };
+        }
+    );
+
+    return $tachesFiltrees;
+}

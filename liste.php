@@ -20,6 +20,25 @@ if ($liste === null) {
 $taches = listerTachesParListe($pdo, $listeId);
 $statuts = statutsAutorises();
 $priorites = prioritesAutorisees();
+$tris = trisAutorises();
+
+$filtreStatut = (string) ($_GET['statut'] ?? '');
+$filtrePriorite = (string) ($_GET['priorite'] ?? '');
+$recherche = trim((string) ($_GET['recherche'] ?? ''));
+$tri = (string) ($_GET['tri'] ?? 'date_creation');
+
+if (!isset($statuts[$filtreStatut])) {
+    $filtreStatut = '';
+}
+if (!isset($priorites[$filtrePriorite])) {
+    $filtrePriorite = '';
+}
+if (!isset($tris[$tri])) {
+    $tri = 'date_creation';
+}
+
+$tachesAffichees = filtrerEtTrierTaches($taches, $filtreStatut, $filtrePriorite, $recherche, $tri);
+$filtresActifs = $filtreStatut !== '' || $filtrePriorite !== '' || $recherche !== '';
 
 $titrePage = (string) $liste['nom'];
 
@@ -77,11 +96,72 @@ require_once __DIR__ . '/inc/entete.php';
         </form>
     </div>
 
+    <div class="bloc-filtres">
+        <form action="liste.php" method="get" class="formulaire-filtres">
+            <input type="hidden" name="id" value="<?= $listeId ?>">
+
+            <div class="champ">
+                <label for="filtre-statut">Statut</label>
+                <select id="filtre-statut" name="statut">
+                    <option value="">Tous</option>
+                    <?php foreach ($statuts as $valeur => $libelle) : ?>
+                        <option value="<?= e($valeur) ?>" <?= $filtreStatut === $valeur ? 'selected' : '' ?>>
+                            <?= e($libelle) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="champ">
+                <label for="filtre-priorite">Priorité</label>
+                <select id="filtre-priorite" name="priorite">
+                    <option value="">Toutes</option>
+                    <?php foreach ($priorites as $valeur => $libelle) : ?>
+                        <option value="<?= e($valeur) ?>" <?= $filtrePriorite === $valeur ? 'selected' : '' ?>>
+                            <?= e($libelle) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="champ">
+                <label for="filtre-recherche">Recherche</label>
+                <input
+                    type="text"
+                    id="filtre-recherche"
+                    name="recherche"
+                    value="<?= e($recherche) ?>"
+                    placeholder="Mot-clé dans le titre..."
+                >
+            </div>
+
+            <div class="champ">
+                <label for="filtre-tri">Trier par</label>
+                <select id="filtre-tri" name="tri">
+                    <?php foreach ($tris as $valeur => $libelle) : ?>
+                        <option value="<?= e($valeur) ?>" <?= $tri === $valeur ? 'selected' : '' ?>>
+                            <?= e($libelle) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="filtres-actions">
+                <button type="submit" class="bouton">Filtrer</button>
+                <?php if ($filtresActifs || $tri !== 'date_creation') : ?>
+                    <a href="liste.php?id=<?= $listeId ?>" class="bouton-secondaire">Réinitialiser</a>
+                <?php endif; ?>
+            </div>
+        </form>
+    </div>
+
     <?php if (empty($taches)) : ?>
         <p>Cette liste ne contient aucune tâche pour le moment.</p>
+    <?php elseif (empty($tachesAffichees)) : ?>
+        <p>Aucune tâche ne correspond à vos critères.</p>
     <?php else : ?>
         <ul class="liste-taches">
-            <?php foreach ($taches as $tache) : ?>
+            <?php foreach ($tachesAffichees as $tache) : ?>
                 <?php $tacheId = (int) $tache['id']; ?>
                 <li class="element-tache">
                     <div class="tache-entete">
